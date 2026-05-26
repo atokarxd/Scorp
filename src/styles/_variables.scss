@@ -1,0 +1,183 @@
+@use 'sass:map';
+
+// Liquid SVG filter
+//$liquid-svg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='liquid-glass-filter' x='0%25' y='0%25' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.01' numOctaves='1' seed='5' result='noise' /%3E%3CfeGaussianBlur in='noise' stdDeviation='3' result='softNoise' /%3E%3CfeDisplacementMap in='SourceGraphic' in2='softNoise' scale='150' xChannelSelector='R' yChannelSelector='G' result='displaced' /%3E%3CfeSpecularLighting in='softNoise' surfaceScale='5' specularConstant='1' specularExponent='100' lighting-color='white' result='light'%3E%3CfePointLight x='-200' y='-200' z='300' /%3E%3C/feSpecularLighting%3E%3CfeComposite in='light' in2='displaced' operator='arithmetic' k1='0' k2='1' k3='1' k4='0' /%3E%3C/filter%3E%3C/svg%3E#liquid-glass-filter";
+$liquid-svg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='liquid-glass-filter' x='0%25' y='0%25' width='100%25' height='100%25' filterUnits='objectBoundingBox'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.01 0.01' numOctaves='1' seed='5' result='turbulence' /%3E%3CfeComponentTransfer in='turbulence' result='mapped'%3E%3CfeFuncR type='gamma' amplitude='1' exponent='10' offset='0.5' /%3E%3CfeFuncG type='gamma' amplitude='0' exponent='1' offset='0' /%3E%3CfeFuncB type='gamma' amplitude='0' exponent='1' offset='0.5' /%3E%3C/feComponentTransfer%3E%3CfeGaussianBlur in='turbulence' stdDeviation='3' result='softMap' /%3E%3CfeSpecularLighting in='softMap' surfaceScale='5' specularConstant='1' specularExponent='100' lighting-color='white' result='specLight'%3E%3CfePointLight x='-200' y='-200' z='300' /%3E%3C/feSpecularLighting%3E%3CfeComposite in='specLight' operator='arithmetic' k1='0' k2='1' k3='1' k4='0' result='litImage' /%3E%3CfeDisplacementMap in='SourceGraphic' in2='softMap' scale='150' xChannelSelector='R' yChannelSelector='G' /%3E%3C/filter%3E%3C/svg%3E#liquid-glass-filter";
+
+
+// Color palette
+$token-coral: #e85d3c;
+$token-forest: #2d5f4e;
+$token-cobalt: #2d4a8a;
+$token-rose: #c44536;
+$token-slate: #3a4a5c;
+$token-amber: #d4a82c;
+$token-ink: #1a1814;
+$token-parchment: #fbf8f1;
+$token-white: #ffffff;
+
+$token-space-1: 4px;
+$token-space-2: 8px;
+$token-space-3: 12px;
+$token-space-4: 16px;
+$token-space-5: 20px;
+$token-space-6: 24px;
+$token-space-8: 32px;
+$token-space-10: 40px;
+$token-space-12: 48px;
+$token-space-16: 64px;
+$token-space-20: 80px;
+$token-space-24: 96px;
+$token-space-25: 100px;
+
+$token-radius-sm: 4px;
+$token-radius-md: 10px;
+$token-radius-lg: 16px;
+$token-radius-xl: 24px;
+$token-radius-2xl: 32px;
+$token-radius-pill: 999px;
+
+$font-serif: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
+$font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-mono: ui-monospace, monospace;
+
+$z-layers: (
+  'base': 0,
+  'vignette': 45,
+  'nav': 50,
+  'dropdown': 60,
+  'modal': 100,
+  'tooltip': 200,
+);
+
+$bp-xl: 1400px;
+$bp-lg: 980px;
+$bp-md: 900px;
+$bp-sm: 640px;
+$bp-xs: 400px;
+
+
+
+@function space($n) {
+  @return $token-space-1 * $n * 2;
+}
+
+// z-index: z('nav'); -> 50
+@function z($layer) {
+  @return map.get($z-layers, $layer);
+}
+
+
+
+@mixin respond-to($bp) {
+  @if $bp == 'xl' {
+    @media (max-width: #{$bp-xl}) {
+      @content;
+    }
+  } @else if $bp == 'lg' {
+    @media (max-width: #{$bp-lg}) {
+      @content;
+    }
+  } @else if $bp == 'md' {
+    @media (max-width: #{$bp-md}) {
+      @content;
+    }
+  } @else if $bp == 'sm' {
+    @media (max-width: #{$bp-sm}) {
+      @content;
+    }
+  } @else if $bp == 'xs' {
+    @media (max-width: #{$bp-xs}) {
+      @content;
+    }
+  }
+}
+
+
+@mixin flex-row($gap: 0, $align: center, $justify: flex-start) {
+  display: flex;
+  flex-direction: row;
+  align-items: $align;
+  justify-content: $justify;
+  gap: $gap;
+}
+
+
+:root {
+  // Primary
+  --primary: #f4f1e8;
+  --primary-2: #fcfaf3;
+  --primary-3: #e8e2d0;
+
+  // Secondary
+  --secondary: #{$token-ink};
+  --secondary-2: #4a453e;
+  --secondary-3: #8a8276;
+  --secondary-4: #d8d0ba;
+
+  // Accents
+  --accent: #{$token-forest};
+  --accent-2: #{$token-rose};
+  --accent-3: #{$token-amber};
+
+  // Shadows
+  --shadow-sm: 0 1px 2px rgba(26, 24, 20, 0.04);
+  --shadow-md: 0 8px 24px -8px rgba(26, 24, 20, 0.12);
+  --shadow-lg: 0 24px 60px -20px rgba(26, 24, 20, 0.22);
+
+  // Spacing tokens
+  --space-1: #{$token-space-1};
+  --space-2: #{$token-space-2};
+  --space-4: #{$token-space-4};
+  --space-6: #{$token-space-6};
+  --space-8: #{$token-space-8};
+
+  // Radius tokens
+  --radius-md: #{$token-radius-md};
+  --radius-lg: #{$token-radius-lg};
+  --radius-xl: #{$token-radius-xl};
+  --radius-2xl: #{$token-radius-2xl};
+  --radius-pill: #{$token-radius-pill};
+
+
+  --ink: var(--secondary);
+  --ink-2: var(--secondary-2);
+  --ink-3: var(--secondary-3);
+  --surface-2: var(--primary-2);
+  --rule: var(--secondary-4);
+
+
+  --font-body: #{$font-sans};
+}
+
+
+// DARK MODE
+[data-theme='dark'] {
+  --primary: #14110d;
+  --primary-2: #1c1814;
+  --primary-3: #2a241c;
+  --secondary: #f4f0e1;
+  --secondary-2: #c8c0ad;
+  --secondary-3: #807866;
+  --secondary-4: #2e2820;
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.5);
+}
+
+// Midnight mode
+[data-theme='midnight'] {
+  --primary: #0f141b;
+  --primary-2: #18202b;
+  --primary-3: #223042;
+  --secondary: #f7faff;
+  --secondary-2: #b7c3d4;
+  --secondary-3: #8a9cb2;
+  --secondary-4: #4b5a70;
+  --accent: #ffd166;
+  --accent-2: #6ee7b7;
+  --accent-3: #8ba6ff;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
+  --font-body: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+}

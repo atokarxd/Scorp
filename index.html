@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="hu" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scorp — Olvasóterem</title>
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <meta
+      name="description"
+      content="Könyvek szerelmeseinek kurátor könyvtára. Fedezd fel a következő kedvenc olvasmányodat."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Instrument+Sans:wght@400;500;600&family=Lexend:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <header class="nav" role="banner">
+      <div class="nav-inner">
+
+        <div class="nav-left">
+          <button class="nav-icon-btn nav-search-toggle" id="nav-search-toggle" aria-label="Keresés" title="Keresés">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+          </button>
+          <button class="nav-icon-btn" id="theme-toggle" aria-label="Téma váltása" title="Téma váltása">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="nav-menu-wrap" id="nav-menu-wrap">
+            <button class="nav-menu-btn" id="nav-menu-btn" aria-haspopup="true" aria-expanded="false">
+              Menü
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <div class="nav-dropdown" id="nav-dropdown" role="menu" aria-hidden="true">
+              <button class="nav-dropdown-item" data-section="hero" role="menuitem">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" /><path d="m16.2 7.8-2.58 7.74a1 1 0 0 1-.65.65L5.23 18.8a.5.5 0 0 1-.63-.63l2.62-7.74a1 1 0 0 1 .65-.65l7.74-2.58a.5.5 0 0 1 .59.6z" />
+                </svg>
+                Felfedezés
+              </button>
+              <button class="nav-dropdown-item" data-section="weekly" role="menuitem">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+                Könyvtár
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER: search with inline autocomplete -->
+        <div class="nav-center">
+          <div class="search-wrap nav-search" id="search-wrap">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Keresés könyvek és szerzők közt…"
+              aria-label="Könyv keresése"
+              autocomplete="off"
+            />
+            <span class="kbd">⌘K</span>
+            <button class="nav-search-close" id="nav-search-close" aria-label="Keresés bezárása">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="autocomplete" id="autocomplete" style="display:none" role="listbox" aria-label="Keresési eredmények"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: brand -->
+        <div class="nav-right">
+          <div class="brand" id="nav-brand">
+            <span class="brand-dot"></span>
+            <p class="text">Scorp</p>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+      <div class="shell">
+
+        <!-- HERO -->
+        <section class="hero fade-in" id="hero" aria-labelledby="hero-title">
+          <div class="hero-content">
+            <h1 id="hero-title">
+              Találd meg a<br />következő <em>kedvenced.</em>
+            </h1>
+
+            <p class="hero-lede">
+              Olvasók számára kurált könyvtár, ahol a mondatra ugyanolyan figyelem jut, mint a
+              történetre. Fedezz fel szépprózát, esszéket, költészetet — válogatva, nem
+              algoritmus által ajánlva.
+            </p>
+
+            <div class="hero-cta">
+              <button class="btn btn-primary" data-section="weekly">
+                Böngéssz a könyvtárban
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button class="btn btn-ghost" data-book-id="b7">Szerkesztői ajánlat</button>
+            </div>
+
+            <div class="hero-trust">
+              <div class="avatars" aria-hidden="true">
+                <span>IC</span><span>HV</span><span>MD</span><span>+</span>
+              </div>
+              <div>
+                Olvassa <strong style="color:var(--secondary)">12 400+</strong> olvasó ebben a hónapban
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-collage" aria-label="Könyvborítók kollázsa" role="img">
+            <div class="float float-1" data-book-id="b7" tabindex="0" role="button" aria-label="The Fellowship of the Ring könyvborítója">
+              <div style="container-type:inline-size">
+                <div class="cover" style="--cv-bg:#145A32;--cv-fg:#E9F7EF">
+                  <div class="cover-tag">№ 07</div>
+                  <div>
+                    <div class="cover-title">The Fellowship of the Ring</div>
+                    <div style="height:8px"></div>
+                    <div class="cover-author">J.R.R. Tolkien</div>
+                  </div>
+                  <div class="cover-foot">
+                    <span class="cover-tag">Fantasy</span>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="float float-2" data-book-id="b3" tabindex="0" role="button" aria-label="Dune könyvborítója">
+              <div style="container-type:inline-size">
+                <div class="cover" style="--cv-bg:#4A7C59;--cv-fg:#F0F8F0">
+                  <div class="cover-tag">№ 03</div>
+                  <div>
+                    <div class="cover-title">Dune</div>
+                    <div style="height:8px"></div>
+                    <div class="cover-author">Frank Herbert</div>
+                  </div>
+                  <div class="cover-foot">
+                    <span class="cover-tag">Sci-Fi</span>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="float float-3" data-book-id="b8" tabindex="0" role="button" aria-label="The Last Wish könyvborítója">
+              <div style="container-type:inline-size">
+                <div class="cover" style="--cv-bg:#4A2311;--cv-fg:#F6DDCC">
+                  <div class="cover-tag">№ 08</div>
+                  <div>
+                    <div class="cover-title">The Last Wish</div>
+                    <div style="height:8px"></div>
+                    <div class="cover-author">Andrzej Sapkowski</div>
+                  </div>
+                  <div class="cover-foot">
+                    <span class="cover-tag">Fantasy</span>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="float float-4" data-book-id="b1" tabindex="0" role="button" aria-label="Mickey7 könyvborítója">
+              <div style="container-type:inline-size">
+                <div class="cover" style="--cv-bg:#2D4A8A;--cv-fg:#F4E8C1">
+                  <div class="cover-tag">№ 01</div>
+                  <div>
+                    <div class="cover-title">Mickey7</div>
+                    <div style="height:8px"></div>
+                    <div class="cover-author">Edward Ashton</div>
+                  </div>
+                  <div class="cover-foot">
+                    <span class="cover-tag">Sci-Fi</span>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weekly shelf? -->
+        <section class="section" style="padding-top:0" id="weekly" aria-labelledby="weekly-title">
+          <div class="section-head">
+            <div>
+              <div class="section-eyebrow">Heti válogatás</div>
+              <h2 id="weekly-title">A hét <em>polca</em></h2>
+              <p class="sub">Öt cím, amelyet szerkesztőink választottak egy hosszú estére.</p>
+            </div>
+            <div></div>
+            <button class="btn btn-ghost" data-section="arrivals">
+              Összes megtekintése
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="cat-row" role="group" aria-label="Kategória szűrő">
+            <button class="cat-pill active" data-cat="All">Mind</button>
+            <button class="cat-pill" data-cat="Sci-Fi">Sci-Fi</button>
+            <button class="cat-pill" data-cat="Fantasy">Fantasy</button>
+            <button class="cat-pill" data-cat="Poetry">Költészet</button>
+          </div>
+
+          <div class="grid-books" id="weekly-grid" aria-live="polite">
+            <!-- b1 -->
+            <div class="book-card reveal" data-book-id="b1" data-category="Sci-Fi" role="article" tabindex="0">
+              <div class="cover-wrap">
+                <div class="cover" style="--cv-bg:#2D4A8A;--cv-fg:#F4E8C1">
+                  <div class="cover-tag">№ 01</div>
+                  <div><div class="cover-title">Mickey7</div><div style="height:8px"></div><div class="cover-author">Edward Ashton</div></div>
+                  <div class="cover-foot"><span class="cover-tag">Sci-Fi</span></div>
+                </div>
+              </div>
+              <div class="book-card-meta">
+                <div class="book-card-title">Mickey7</div>
+                <div class="book-card-author">Edward Ashton</div>
+              </div>
+            </div>
+            <!-- b2 -->
+            <div class="book-card reveal reveal--delay-1" data-book-id="b2" data-category="Sci-Fi" role="article" tabindex="0">
+              <div class="cover-wrap">
+                <div class="cover" style="--cv-bg:#2D5F4E;--cv-fg:#E8F4EC">
+                  <div class="cover-tag">№ 02</div>
+                  <div><div class="cover-title">Project Hail Mary</div><div style="height:8px"></div><div class="cover-author">Andy Weir</div></div>
+                  <div class="cover-foot"><span class="cover-tag">Sci-Fi</span></div>
+                </div>
+              </div>
+              <div class="book-card-meta">
+                <div class="book-card-title">Project Hail Mary</div>
+                <div class="book-card-author">Andy Weir</div>
+              </div>
+            </div>
+            <!-- b3 -->
+            <div class="book-card reveal reveal--delay-2" data-book-id="b3" data-category="Sci-Fi" role="article" tabindex="0">
+              <div class="cover-wrap">
+                <div class="cover" style="--cv-bg:#4A7C59;--cv-fg:#F0F8F0">
+                  <div class="cover-tag">№ 03</div>
+                  <div><div class="cover-title">Dune</div><div style="height:8px"></div><div class="cover-author">Frank Herbert</div></div>
+                  <div class="cover-foot"><span class="cover-tag">Sci-Fi</span></div>
+                </div>
+              </div>
+              <div class="book-card-meta">
+                <div class="book-card-title">Dune</div>
+                <div class="book-card-author">Frank Herbert</div>
+              </div>
+            </div>
+            <!-- b4 -->
+            <div class="book-card reveal reveal--delay-3" data-book-id="b4" data-category="Poetry" role="article" tabindex="0">
+              <div class="cover-wrap">
+                <div class="cover" style="--cv-bg:#C44536;--cv-fg:#FFF0EE">
+                  <div class="cover-tag">№ 04</div>
+                  <div><div class="cover-title">Milk and Honey</div><div style="height:8px"></div><div class="cover-author">Rupi Kaur</div></div>
+                  <div class="cover-foot"><span class="cover-tag">Poetry</span></div>
+                </div>
+              </div>
+              <div class="book-card-meta">
+                <div class="book-card-title">Milk and Honey</div>
+                <div class="book-card-author">Rupi Kaur</div>
+              </div>
+            </div>
+            <!-- b5 -->
+            <div class="book-card reveal reveal--delay-4" data-book-id="b5" data-category="Sci-Fi" role="article" tabindex="0">
+              <div class="cover-wrap">
+                <div class="cover" style="--cv-bg:#5C4A3A;--cv-fg:#F5EFE8">
+                  <div class="cover-tag">№ 05</div>
+                  <div><div class="cover-title">Metro 2033</div><div style="height:8px"></div><div class="cover-author">Dmitry Glukhovsky</div></div>
+                  <div class="cover-foot"><span class="cover-tag">Sci-Fi</span></div>
+                </div>
+              </div>
+              <div class="book-card-meta">
+                <div class="book-card-title">Metro 2033</div>
+                <div class="book-card-author">Dmitry Glukhovsky</div>
+              </div>
+            </div>
+            <!-- b6 -->
+            <div class="book-card reveal" data-book-id="b6" data-category="Sci-Fi" role="article" tabindex="0">
+              <div class="cover-wrap">
+                <div class="cover" style="--cv-bg:#1A3A5C;--cv-fg:#E8F0F8">
+                  <div class="cover-tag">№ 06</div>
+                  <div><div class="cover-title">Star Wars: Heir to the Empire</div><div style="height:8px"></div><div class="cover-author">Timothy Zahn</div></div>
+                  <div class="cover-foot"><span class="cover-tag">Sci-Fi</span></div>
+                </div>
+              </div>
+              <div class="book-card-meta">
+                <div class="book-card-title">Star Wars: Heir to the Empire</div>
+                <div class="book-card-author">Timothy Zahn</div>
+              </div>
+            </div>
+            <!-- b7 -->
+            <div class="book-card reveal reveal--delay-1" data-book-id="b7" data-category="Fantasy" role="article" tabindex="0">
+              <div class="cover-wrap">
+                <div class="cover" style="--cv-bg:#145A32;--cv-fg:#E9F7EF">
+                  <div class="cover-tag">№ 07</div>
+                  <div><div class="cover-title">The Fellowship of the Ring</div><div style="height:8px"></div><div class="cover-author">J.R.R. Tolkien</div></div>
+                  <div class="cover-foot"><span class="cover-tag">Fantasy</span></div>
+                </div>
+              </div>
+              <div class="book-card-meta">
+                <div class="book-card-title">The Fellowship of the Ring</div>
+                <div class="book-card-author">J.R.R. Tolkien</div>
+              </div>
+            </div>
+            <!-- b8 -->
+            <div class="book-card reveal reveal--delay-2" data-book-id="b8" data-category="Fantasy" role="article" tabindex="0">
+              <div class="cover-wrap">
+                <div class="cover" style="--cv-bg:#4A2311;--cv-fg:#F6DDCC">
+                  <div class="cover-tag">№ 08</div>
+                  <div><div class="cover-title">The Last Wish</div><div style="height:8px"></div><div class="cover-author">Andrzej Sapkowski</div></div>
+                  <div class="cover-foot"><span class="cover-tag">Fantasy</span></div>
+                </div>
+              </div>
+              <div class="book-card-meta">
+                <div class="book-card-title">The Last Wish</div>
+                <div class="book-card-author">Andrzej Sapkowski</div>
+              </div>
+            </div>
+            <!-- b9 -->
+            <div class="book-card reveal reveal--delay-3" data-book-id="b9" data-category="Fantasy" role="article" tabindex="0">
+              <div class="cover-wrap">
+                <div class="cover" style="--cv-bg:#641E16;--cv-fg:#F2D7D5">
+                  <div class="cover-tag">№ 09</div>
+                  <div><div class="cover-title">A Game of Thrones</div><div style="height:8px"></div><div class="cover-author">George R.R. Martin</div></div>
+                  <div class="cover-foot"><span class="cover-tag">Fantasy</span></div>
+                </div>
+              </div>
+              <div class="book-card-meta">
+                <div class="book-card-title">A Game of Thrones</div>
+                <div class="book-card-author">George R.R. Martin</div>
+              </div>
+            </div>
+            <!-- b10 -->
+            <div class="book-card reveal reveal--delay-4" data-book-id="b10" data-category="Sci-Fi" role="article" tabindex="0">
+              <div class="cover-wrap">
+                <div class="cover" style="--cv-bg:#935116;--cv-fg:#FCF3CF">
+                  <div class="cover-tag">№ 10</div>
+                  <div><div class="cover-title">Fahrenheit 451</div><div style="height:8px"></div><div class="cover-author">Ray Bradbury</div></div>
+                  <div class="cover-foot"><span class="cover-tag">Sci-Fi</span></div>
+                </div>
+              </div>
+              <div class="book-card-meta">
+                <div class="book-card-title">Fahrenheit 451</div>
+                <div class="book-card-author">Ray Bradbury</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOP G(TOP Book, de TOP G az jobban hangzik) -->
+        <section class="feature-big reveal" id="featured" data-book-id="b7" aria-labelledby="featured-title">
+          <div class="feature-cover" style="container-type:inline-size" role="button" tabindex="0" data-book-id="b7" aria-label="The Fellowship of the Ring borítója — kattints a részletekért">
+            <div class="cover" style="--cv-bg:#145A32;--cv-fg:#E9F7EF">
+              <div class="cover-tag">№ 07</div>
+              <div>
+                <div class="cover-title">The Fellowship of the Ring</div>
+                <div style="height:8px"></div>
+                <div class="cover-author">J.R.R. Tolkien</div>
+              </div>
+              <div class="cover-foot">
+                <span class="cover-tag">Fantasy</span>
+                
+              </div>
+            </div>
+          </div>
+          <div>
+            <folio-badge label="Szerkesztői ajánlat" variant="accent"></folio-badge>
+            <h3 id="featured-title">The Fellowship of <em>the Ring</em></h3>
+            <div class="feature-by">J.R.R. Tolkien · 1954</div>
+            <p style="font-size:18px;color:var(--ink-2);line-height:1.6;max-width:52ch">
+              Egy békés hobbit, Zsákos Frodó sorsa örökre megváltozik, amikor megörököl egy
+              látszólag egyszerű gyűrűt. Kiderül, hogy ez az Egy Gyűrű, amellyel Szauron uralma
+              alá hajthatja Középföldét.
+            </p>
+            <p class="feature-quote">
+              „Nem minden arany, ami fénylik, s nem téved el minden bolygó vándor."
+            </p>
+            <div class="feature-stats">
+              <div class="feature-stat"><div class="num">423</div><div class="lbl">Oldal</div></div>
+              <div class="feature-stat"><div class="num">4.8</div><div class="lbl">Értékelés</div></div>
+              <div class="feature-stat"><div class="num">8.2k</div><div class="lbl">Olvasó</div></div>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:32px">
+              <button class="btn btn-primary" data-book-id="b7">
+                Részletek
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button class="btn btn-ghost">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+                </svg>
+                Olvasási listára
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section quotes-section" id="quotes" aria-labelledby="quotes-title">
+          <div class="section-head">
+            <div>
+              <div class="section-eyebrow">Lapokról</div>
+              <h2 id="quotes-title">Emlékezetes <em>idézetek</em></h2>
+              <p class="sub">Mondatok, amelyek megmaradnak, még ha a könyvet le is tesszük.</p>
+            </div>
+            <div></div>
+            <div></div>
+          </div>
+
+          <div class="quotes-columns">
+            <figure class="quote-item reveal">
+              <blockquote>Nincs barátod, ha nincsenek könyveid.</blockquote>
+              <figcaption><cite>— Abraham Lincoln</cite></figcaption>
+            </figure>
+
+            <figure class="quote-item reveal reveal--delay-1">
+              <blockquote>
+                Az olvasás az egyetlen mód, amellyel egy holt ember képes élő emberekkel
+                kommunikálni.
+              </blockquote>
+              <figcaption><cite>— Carl Sagan</cite></figcaption>
+            </figure>
+
+            <figure class="quote-item reveal reveal--delay-2">
+              <blockquote>
+                Nem azért olvasunk, hogy az élettől meneküljünk, hanem azért, hogy megtanuljuk,
+                hogyan éljük.
+              </blockquote>
+              <figcaption><cite>— C. S. Lewis</cite></figcaption>
+            </figure>
+
+            <figure class="quote-item reveal">
+              <blockquote>
+                Mindig képzeld el, mi lehetne más. Az irodalom képes megváltoztatni az életed.
+              </blockquote>
+              <figcaption><cite>— Umberto Eco</cite></figcaption>
+            </figure>
+
+            <figure class="quote-item reveal reveal--delay-1">
+              <blockquote>Aki sokat olvas, az sokáig él — lélekben legalábbis.</blockquote>
+              <figcaption><cite>— Miguel de Cervantes</cite></figcaption>
+            </figure>
+
+            <figure class="quote-item reveal reveal--delay-2">
+              <blockquote>A könyv egy álom, amit a kezedben tarthatsz.</blockquote>
+              <figcaption><cite>— Neil Gaiman</cite></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- MARQUEE  -->
+        <div class="reading-strip" aria-hidden="true">
+          <div class="reading-strip__track">
+            <span class="reading-strip__item">📖 Napi ajánlat</span>
+            <span class="reading-strip__item">✨ Bestseller lista</span>
+            <span class="reading-strip__item">🏆 Díjnyertes könyvek</span>
+            <span class="reading-strip__item">🌍 Világirodalom</span>
+            <span class="reading-strip__item">🆕 Legújabb megjelenések</span>
+            <span class="reading-strip__item">❤️ Olvasói kedvencek</span>
+            <span class="reading-strip__item">🖋️ Kortárs szerzők</span>
+            <span class="reading-strip__item">📖 Napi ajánlat</span>
+            <span class="reading-strip__item">✨ Bestseller lista</span>
+            <span class="reading-strip__item">🏆 Díjnyertes könyvek</span>
+            <span class="reading-strip__item">🌍 Világirodalom</span>
+            <span class="reading-strip__item">🆕 Legújabb megjelenések</span>
+            <span class="reading-strip__item">❤️ Olvasói kedvencek</span>
+            <span class="reading-strip__item">🖋️ Kortárs szerzők</span>
+          </div>
+        </div>
+
+        <!-- COMING SOON -->
+        <section class="section" id="arrivals" aria-labelledby="arrivals-title">
+          <div class="section-head">
+            <div>
+              <div class="section-eyebrow">Frissen katalogizálva</div>
+              <h2 id="arrivals-title">Legújabb <em>érkezők</em></h2>
+              <p class="sub">Ebben a hónapban felvett újdonságok.</p>
+            </div>
+            <div></div>
+            <button class="btn btn-ghost">
+              Összes megtekintése
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="grid-books cols-4">
+            <!-- b11 -->
+            <div class="book-card reveal" data-book-id="b11" data-category="Fantasy" role="article" tabindex="0">
+              <div class="cover-wrap">
+                <div class="cover" style="--cv-bg:#7D6608;--cv-fg:#FEF9E7">
+                  <div class="cover-tag">№ 11</div>
+                  <div><div class="cover-title">Harry Potter and the Sorcerer's Stone</div><div style="height:8px"></div><div class="cover-author">J.K. Rowling</div></div>
+                  <div class="cover-foot"><span class="cover-tag">Fantasy</span></div>
+                </div>
+              </div>
+              <div class="book-card-meta">
+                <div class="book-card-title">Harry Potter and the Sorcerer's Stone</div>
+                <div class="book-card-author">J.K. Rowling</div>
+              </div>
+            </div>
+            <!-- b12 -->
+            <div class="book-card reveal reveal--delay-1" data-book-id="b12" data-category="Poetry" role="article" tabindex="0">
+              <div class="cover-wrap">
+                <div class="cover" style="--cv-bg:#512E5F;--cv-fg:#F4ECF7">
+                  <div class="cover-tag">№ 12</div>
+                  <div><div class="cover-title">The Divine Comedy</div><div style="height:8px"></div><div class="cover-author">Dante Alighieri</div></div>
+                  <div class="cover-foot"><span class="cover-tag">Poetry</span></div>
+                </div>
+              </div>
+              <div class="book-card-meta">
+                <div class="book-card-title">The Divine Comedy</div>
+                <div class="book-card-author">Dante Alighieri</div>
+              </div>
+            </div>
+            <!-- b13 -->
+            <div class="book-card reveal reveal--delay-2" data-book-id="b13" data-category="Sci-Fi" role="article" tabindex="0">
+              <div class="cover-wrap">
+                <div class="cover" style="--cv-bg:#154360;--cv-fg:#EAF2F8">
+                  <div class="cover-tag">№ 13</div>
+                  <div><div class="cover-title">I, Robot</div><div style="height:8px"></div><div class="cover-author">Isaac Asimov</div></div>
+                  <div class="cover-foot"><span class="cover-tag">Sci-Fi</span></div>
+                </div>
+              </div>
+              <div class="book-card-meta">
+                <div class="book-card-title">I, Robot</div>
+                <div class="book-card-author">Isaac Asimov</div>
+              </div>
+            </div>
+            <!-- b14 -->
+            <div class="book-card reveal reveal--delay-3" data-book-id="b14" data-category="Fantasy" role="article" tabindex="0">
+              <div class="cover-wrap">
+                <div class="cover" style="--cv-bg:#1E8449;--cv-fg:#EAFAF1">
+                  <div class="cover-tag">№ 14</div>
+                  <div><div class="cover-title">The Hobbit</div><div style="height:8px"></div><div class="cover-author">J.R.R. Tolkien</div></div>
+                  <div class="cover-foot"><span class="cover-tag">Fantasy</span></div>
+                </div>
+              </div>
+              <div class="book-card-meta">
+                <div class="book-card-title">The Hobbit</div>
+                <div class="book-card-author">J.R.R. Tolkien</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="footer-mark">Scorp</div>
+            <p class="footer-blurb">
+              "Nem az számít, hány könyved van, hanem az, hogy milyen jók a könyvek. Meghatározott tárgykörben mozgó olvasás haszonnal jár, az ide-oda kapkodás csak szórakoztat." - Lucius Annaeus Seneca
+            </p>
+          </div>
+
+          <div class="footer-discover">
+            <h6>Felfedezés</h6>
+            <ul>
+              <li>Heti polc</li>
+              <li>MI ajánljuk!!!</li>
+              <li>Pilvax ifjak</li>
+              <li>Olvasók kedvencei</li>
+            </ul>
+          </div>
+
+          <div class="footer-company">
+            <h6>A Folióról</h6>
+            <ul>
+              <li>Rólunk</li>
+              <li>Kapcsolat</li>
+              <li>Adatvédelem</li>
+              <li>ÁSZF</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Scorp — Olvasóterem!!! Minden jog fenntartva, valahol.</span>
+          <span>Webfejlesztési Eszközök a Gyakorlat — Projektmunka</span>
+        </div>
+      </div>
+    </footer>
+
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-label="Könyv részletek" aria-hidden="true">
+      <div class="modal" id="modal">
+        <button class="modal-close" id="modal-close" aria-label="Bezárás">×</button>
+        <div class="modal-inner">
+          <div class="modal-cover" style="container-type:inline-size" id="modal-cover"></div>
+          <div class="modal-info modal-meta" id="modal-info"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,108 @@
+@use 'variables' as *;
+
+
+// Footer
+// ========================================================================================================================
+.footer {
+  background: var(--secondary);
+  color: color-mix(in srgb, var(--primary) 90%, transparent);
+  padding: space(10) 0 space(5);
+  margin-top: space(10);
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+  position: relative;
+  z-index: z('vignette') + 1;
+
+  &-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 space(5);
+  }
+
+  &-top {
+    display: grid;
+    grid-template-areas: 'brand discover company';
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: space(6);
+    padding-bottom: space(7);
+    border-bottom: 1px solid color-mix(in srgb, var(--primary) 12%, transparent);
+
+    @include respond-to('lg') {
+      grid-template-areas:
+        'brand brand'
+        'discover company';
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @include respond-to('sm') {
+      grid-template-areas:
+        'brand'
+        'discover'
+        'company';
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &-brand {
+    grid-area: brand;
+  }
+
+  &-discover {
+    grid-area: discover;
+  }
+
+  &-account {
+    grid-area: account;
+  }
+
+  &-company {
+    grid-area: company;
+  }
+
+  &-mark {
+    font-family: $font-serif;
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  &-blurb {
+    color: color-mix(in srgb, var(--primary) 60%, transparent);
+    max-width: 36ch;
+    line-height: 1.6;
+  }
+
+  h6 {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: color-mix(in srgb, var(--primary) 70%, transparent);
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  li {
+    color: color-mix(in srgb, var(--primary) 80%, transparent);
+    cursor: pointer;
+    transition: color 160ms;
+    font-size: 15px;
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  &-bottom {
+    @include flex-row(0, center, space-between);
+    padding-top: space(4);
+    font-size: 13px;
+    color: color-mix(in srgb, var(--primary) 50%, transparent);
+  }
+}

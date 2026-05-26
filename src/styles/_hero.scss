@@ -1,0 +1,177 @@
+@use 'variables' as *;
+
+
+// Hero
+// ========================================================================================================================
+
+.hero {
+  padding: space(10) 0 space(12.5);
+  display: grid;
+  grid-template-columns: [content-start] 1.2fr [content-end collage-start] 1fr [collage-end];
+  grid-template-areas: 'content collage';
+  gap: space(10);
+  align-items: center;
+
+  @include respond-to('lg') {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'content'
+      'collage';
+    gap: space(6);
+  }
+
+  @include respond-to('sm') {
+    grid-template-areas: 'content';
+    grid-template-columns: 1fr;
+    padding: space(6) 0 space(8);
+  }
+
+  @include respond-to('xs') {
+    padding: space(4) 0 space(6);
+  }
+
+  &-content {
+    grid-area: content;
+  }
+
+  h1 {
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: clamp(54px, 7vw, 104px);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+
+    em {
+      font-family: $font-serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    }
+
+    @include respond-to('xs') {
+      font-size: clamp(40px, 11vw, 54px);
+    }
+  }
+
+  &-lede {
+    margin-top: space(4);
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--secondary-2);
+    max-width: 52ch;
+  }
+
+  &-cta {
+    margin-top: space(5);
+    @include flex-row(14px, center, flex-start);
+    flex-wrap: wrap;
+
+    @include respond-to('xs') {
+      flex-direction: column;
+      align-items: stretch;
+
+      .btn {
+        justify-content: center;
+      }
+    }
+  }
+
+  &-trust {
+    margin-top: space(6);
+    @include flex-row(space(3), center, flex-start);
+    color: var(--secondary-3);
+    font-size: 14px;
+
+    .avatars {
+      display: flex;
+
+      span {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 2px solid var(--primary);
+        margin-right: -10px;
+        background: var(--accent);
+        font-family: $font-serif;
+        font-size: 13px;
+        display: grid;
+        place-items: center;
+        color: white;
+        font-weight: 500;
+
+        &:nth-child(2) {
+          background: var(--accent-2);
+        }
+
+        &:nth-child(3) {
+          background: var(--accent-3);
+          color: var(--secondary);
+        }
+
+        &:nth-child(4) {
+          background: var(--secondary);
+        }
+      }
+    }
+  }
+}
+
+// Herocollage
+// ========================================================================================================================
+
+.hero-collage {
+  grid-area: collage;
+  position: relative;
+  height: 600px;
+
+  .float {
+    position: absolute;
+    width: 220px;
+    border-radius: $token-radius-sm;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    &:hover {
+      transform: translateY(-6px) rotate(0deg) !important;
+    }
+
+    &-1 {
+      top: 20px;
+      left: 60px;
+      transform: rotate(-8deg);
+      width: 240px;
+    }
+
+    &-2 {
+      top: 80px;
+      right: 0;
+      transform: rotate(6deg);
+      width: 200px;
+    }
+
+    &-3 {
+      bottom: 40px;
+      left: 0;
+      transform: rotate(4deg);
+      width: 210px;
+    }
+
+    &-4 {
+      bottom: 100px;
+      right: 60px;
+      transform: rotate(-5deg);
+      width: 180px;
+    }
+  }
+
+  @include respond-to('lg') {
+    height: 400px;
+  }
+
+  @include respond-to('sm') {
+    display: none;
+  }
+}

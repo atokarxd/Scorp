@@ -1,0 +1,144 @@
+@use 'variables' as *;
+
+
+// Book cover
+// ========================================================================================================================
+
+.cover {
+  aspect-ratio: 2/3;
+  background: var(--cv-bg, var(--secondary));
+  color: var(--cv-fg, white);
+  border-radius: $token-radius-sm;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.04),
+    0 12px 28px -12px rgba(26, 24, 20, 0.25);
+  transition:
+    transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 320ms ease;
+  cursor: pointer;
+  container-type: inline-size;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(
+      105deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.18) 50%,
+      transparent 80%
+    );
+    transform: skewX(-12deg);
+    pointer-events: none;
+    transition: none;
+  }
+
+  &-tag {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    font-weight: 500;
+  }
+
+  &-title {
+    font-family: $font-serif;
+    font-weight: 500;
+    font-size: clamp(15px, 2.4cqi, 22px);
+    line-height: 1.05;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  &-author {
+    font-size: clamp(10px, 1.4cqi, 12px);
+    opacity: 0.8;
+    font-weight: 500;
+  }
+
+  &-foot {
+    @include flex-row(0, flex-end, space-between);
+  }
+
+}
+
+
+// BOOK CARD
+// ========================================================================================================================
+.book-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  cursor: pointer;
+
+  .cover-wrap {
+    container-type: inline-size;
+  }
+
+  &:hover .cover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.04),
+      0 28px 48px -16px rgba(26, 24, 20, 0.35);
+
+    &::after {
+      animation: cover-shine 0.52s ease forwards;
+    }
+  }
+
+  &-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &-title {
+    font-family: $font-serif;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  &-author {
+    color: var(--secondary-3);
+    font-size: 14px;
+  }
+
+}
+
+
+// Weekly shelf animation
+// ========================================================================================================================
+
+@keyframes cover-shine {
+  0% {
+    left: -80%;
+    opacity: 1;
+  }
+  100% {
+    left: 120%;
+    opacity: 0.6;
+  }
+}
+
