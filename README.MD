@@ -1,117 +1,117 @@
-#  Scorp
+# 🦂 Scorp
 
-A **Scorp** egy modern, vizuális élményre és UX-re fókuszáló webes alkalmazás, amely a *Webfejlesztési eszközök* egyetemi gyakorlatra készült. A platform egy könyvadatbázist és értékelő rendszert valósít meg – leginkább úgy érdemes elképzelni, mint egy "könyves IMDb-t". 
+**Scorp** is a modern, visual experience and UX-focused web application built for the *Web Development Tools* university practice. The platform implements a book database and rating system – best imagined as a "book IMDb". 
 
-A jelenlegi frontend-only verzió 15 beépített könyvet (főként Sci-Fi, Fantasy és Költészet műfajokban) és dinamikus funkciókat tartalmaz, amelyek kiváló alapot biztosítanak egy jövőbeli backend integrációhoz.
+The current frontend-only version includes 15 built-in books (mainly in Sci-Fi, Fantasy, and Poetry genres) and dynamic features, providing an excellent foundation for future backend integration.
 
 ---
 
-## 📂 Fájlstruktúra
+## 📂 File Structure
 
-A projekt SCSS alapú, moduláris architektúrát használ:
+The project uses an SCSS-based, modular architecture:
 
 ```text
-📁 Projekt gyökér
-├── index.html            # A teljes oldal HTML váza
-├── script.js             # Központi JavaScript logika és DOM manipuláció
-├── styles.scss           # Fő SCSS belépési pont (modulok összefűzése)
-├── styles.css            # Fordított, böngésző által használt CSS
-├── styles.css.map        # Source map a könnyű hibakereséshez
-└── 📁 styles/            # SCSS részmodulok
-    ├── _variables.scss   # Design tokenek, mixinek, funkciók
-    ├── _base.scss        # Reset, globális stílusok, tipográfia
-    ├── _nav.scss         # Navigációs sáv és menük stílusai
-    ├── _hero.scss        # Hero szekció és parallax lebegő könyvek
-    ├── _book.scss        # Könyvkártyák, borítók, modal ablakok
-    ├── _sections.scss    # Gridek, feature blokkok, szekció layoutok
-    ├── _footer.scss      # Lábléc stílusai
-    └── _extra.scss       # UI animációk, futószalag és mikro-interakciók
+📁 Project root
+├── index.html            # The HTML skeleton of the entire page
+├── script.js             # Central JavaScript logic and DOM manipulation
+├── styles.scss           # Main SCSS entry point (merging modules)
+├── styles.css            # Compiled CSS used by the browser
+├── styles.css.map        # Source map for easy debugging
+└── 📁 styles/            # SCSS submodules
+    ├── _variables.scss   # Design tokens, mixins, functions
+    ├── _base.scss        # Reset, global styles, typography
+    ├── _nav.scss         # Navigation bar and menu styles
+    ├── _hero.scss        # Hero section and parallax floating books
+    ├── _book.scss        # Book cards, covers, modal windows
+    ├── _sections.scss    # Grids, feature blocks, section layouts
+    ├── _footer.scss      # Footer styles
+    └── _extra.scss       # UI animations, marquee, and micro-interactions
 
 ```
 
 ---
 
-## 🏗️ Az oldal felépítése
+## 🏗️ Page Structure
 
-### 1. Navigáció (Navbar)
+### 1. Navigation (Navbar)
 
-Dinamikus, görgetésre reagáló fejléc. Tartalmaz egy témaváltót (világos, sötét, éjszakai mód), navigációs menüt a felfedezéshez, és egy gyorskereső modult.
+Dynamic, scroll-responsive header. Contains a theme toggler (light, dark, midnight mode), a navigation menu for discovery, and a quick search module.
 
-### 2. Hero Szekció
+### 2. Hero Section
 
-Figyelemfelkeltő belépési pont interaktív elemekkel. A call-to-action (CTA) gombok mellett 4 lebegő könyvborító kapott helyet, amelyek görgetés hatására egyedi aszinkron parallax mozgást végeznek.
+An eye-catching entry point with interactive elements. Alongside the call-to-action (CTA) buttons, there are 4 floating book covers that perform unique asynchronous parallax movements upon scrolling.
 
-### 3. Heti Polc Szekció
+### 3. Weekly Shelf Section
 
-Reszponzív CSS Grid (mobilon 1-2, asztali nézetben akár 5 oszlop) 10 könyv bemutatására. A rács felett kategóriaszűrők (Mind, Sci-Fi, Fantasy, Költészet) segítik a navigációt.
+Responsive CSS Grid (1-2 columns on mobile, up to 5 columns on desktop) showcasing 10 books. Category filters (All, Sci-Fi, Fantasy, Poetry) above the grid aid navigation.
 
-### 4. Kiemelt Könyv
+### 4. Featured Book
 
-Az aktuális "hónap könyve" szekció. Aszimmetrikus, kétoszlopos elrendezés: bal oldalon a könyvborító (amely interaktív 3D hover effekttel egyenesedik ki), jobb oldalon a metaadatok, leírás, idézet és dinamikus statisztikák (count-up animációval).
+The current "book of the month" section. Asymmetrical, two-column layout: on the left is the book cover (which straightens out with an interactive 3D hover effect), and on the right are the metadata, description, quote, and dynamic statistics (with a count-up animation).
 
-### 5. Idézet Szekció
+### 5. Quote Section
 
-Multi-column layoutra épülő inspirációs blokk, amely a felhasználói elköteleződést (és a fiktív vásárlási kedvet) növeli. Alulról felfelé úszó, finom belépő animációkkal operál.
+An inspiration block built on a multi-column layout, designed to increase user engagement (and fictional buying desire). It operates with subtle bottom-up floating entrance animations.
 
-### 6. Futószalag (Marquee)
+### 6. Marquee
 
-Végtelenített CSS animációval megoldott, dekoratív szövegszalag (Napi ajánlat, Bestseller lista, Díjnyertes könyvek stb.), megfelelő akadálymentesítéssel (`aria-hidden="true"`).
-
----
-
-## ⚙️ JavaScript Funkciók & UI/UX Megoldások
-
-A projekt natív (Vanilla) JavaScriptet használ, modern webes API-kra támaszkodva:
-
-### Egyedi Webkomponensek & DOM
-
-* **`<folio-badge>` Custom Element:** Saját HTML elem Shadow DOM-mal. Figyeli a `label` és `variant` attribútumokat (`observedAttributes`), és automatikusan újrarendereli a négy vizuális stílus (default, accent, muted, outline) egyikét.
-
-### Animációk és Interakciók
-
-* **Parallax Kollázs:** A Hero szekció lebegő borítóit `requestAnimationFrame` hajtja meg, egyedi görgetési sebességekkel (`translateY`, `rotate`), tehermentesítve a főszálat.
-* **3D Tilt Kártyák:** A könyvkártyákon egérmozgás hatására finom `perspective`, `rotateX/Y` és `scale` transzformációk futnak le.
-* **Mágneses Gombok:** A `.btn-primary` elemek az egér pozícióját követve enyhe mágneses hatást keltenek.
-* **Cursor Glow:** Asztali nézetben az egérmutatót egy halvány, dinamikusan renderelt fényfolt kíséri.
-* **Count-Up Statisztikák:** A kiemelt könyvek számszerű adatai 0-ról indulva pörögnek fel a végső értékre, amint a szekció láthatóvá válik.
-
-### Keresés, Szűrés és Navigáció
-
-* **Valós idejű Kereső:** Minimum 2 karakter gépelése után a rendszer szűr a cím, szerző és kategória alapján. A találatok lebegő panelen, miniatűr borítókkal és `<em>` taggel kiemelt kulcsszavakkal jelennek meg. A kereső a `Cmd/Ctrl + K` billentyűkombinációval is fókuszálható.
-* **Fejlett Témaváltó:** Három állapotú rendszer (light -> dark -> midnight). Figyeli a rendszer-preferenciákat (`prefers-color-scheme`), az állapotot `localStorage`-ban tárolja, az ikonok és az ARIA-címkék pedig dinamikusan frissülnek.
-* **Scroll Megfigyelők:** Az `IntersectionObserver` API felel a `Scroll Reveal` (belépő animációk 10% láthatóság után) és a `Scroll Spy` (aktív menüpont jelölése görgetéskor) funkciókért.
-* **Intelligens Navbar & Progress Bar:** Lefelé görgetéskor a fejléc eltűnik, felfelé azonnal visszatér. Az oldal tetején egy vékony sáv mutatja a vizuális görgetési progressziót.
-* **Mobil Keresés:** Reszponzív állapot, ahol a keresőikon érintésére a navigáció rejtve marad, teret adva a fókuszált keresőmezőnek.
+Decorative text ribbon (Daily offer, Bestseller list, Award-winning books, etc.) powered by an infinite CSS animation, with proper accessibility (`aria-hidden="true"`).
 
 ---
 
-## 📚 Könyv Adatmodell
+## ⚙️ JavaScript Features & UI/UX Solutions
 
-A könyvek adatai egy globális `BOOKS` tömbben (JSON-szerű struktúrában) élnek:
+The project uses native (Vanilla) JavaScript, relying on modern web APIs:
 
-| Mező | Típus | Leírás |
+### Custom Web Components & DOM
+
+* **`<folio-badge>` Custom Element:** A custom HTML element with a Shadow DOM. It observes the `label` and `variant` attributes (`observedAttributes`) and automatically re-renders one of the four visual styles (default, accent, muted, outline).
+
+### Animations and Interactions
+
+* **Parallax Collage:** The floating covers in the Hero section are driven by `requestAnimationFrame` with unique scroll speeds (`translateY`, `rotate`), offloading the main thread.
+* **3D Tilt Cards:** Subtle `perspective`, `rotateX/Y`, and `scale` transformations run on the book cards triggered by mouse movement.
+* **Magnetic Buttons:** The `.btn-primary` elements follow the mouse position, creating a slight magnetic attraction effect.
+* **Cursor Glow:** On desktop devices, a faint, dynamically rendered light spot follows the mouse pointer.
+* **Count-Up Statistics:** The numerical data of featured books spin up from 0 to their final value as soon as the section becomes visible.
+
+### Search, Filtering, and Navigation
+
+* **Real-time Search:** After typing a minimum of 2 characters, the system filters based on title, author, and category. Results appear on a floating panel with miniature covers and keywords highlighted with an `<em>` tag. The search can also be focused using the `Cmd/Ctrl + K` shortcut.
+* **Advanced Theme Switcher:** A three-state system (light -> dark -> midnight). It respects system preferences (`prefers-color-scheme`), stores the state in `localStorage`, while icons and ARIA labels update dynamically.
+* **Scroll Observers:** The `IntersectionObserver` API handles the `Scroll Reveal` (entrance animations after 10% visibility) and `Scroll Spy` (highlighting the active menu item on scroll) features.
+* **Smart Navbar & Progress Bar:** When scrolling down, the header disappears; when scrolling up, it returns immediately. A thin bar at the top of the page indicates the visual scroll progress.
+* **Mobile Search:** A responsive state where tapping the search icon hides the navigation, making room for the focused search field.
+
+---
+
+## 📚 Book Data Model
+
+Book data is stored in a global `BOOKS` array (in a JSON-like structure):
+
+| Field | Type | Description |
 | --- | --- | --- |
-| `id` | String | Egyedi azonosító (pl. `b1` – `b15`) |
-| `title` | String | A könyv címe |
-| `author` | String | A szerző neve |
-| `category` | String | Műfaj besorolása |
-| `year` | Number | Megjelenési év |
-| `pages` | Number | Oldalszám |
-| `rating` | Number | Felhasználói értékelés |
-| `color` | String | A borító domináns háttérszíne (hex/rgb) |
-| `accent` | String | A borító kiemelő/szövegszíne (hex/rgb) |
-| `blurb` | String | Rövid leírás / fülszöveg |
+| `id` | String | Unique identifier (e.g., `b1` – `b15`) |
+| `title` | String | Title of the book |
+| `author` | String | Author's name |
+| `category` | String | Genre classification |
+| `year` | Number | Release year |
+| `pages` | Number | Number of pages |
+| `rating` | Number | User rating |
+| `color` | String | Dominant background color of the cover (hex/rgb) |
+| `accent` | String | Accent/text color of the cover (hex/rgb) |
+| `blurb` | String | Short description / blurb |
 
 ---
 
-## 🔗 Felhasznált Források & Dokumentációk
+## 🔗 Resources & Documentation
 
-A projekt fejlesztése során az alábbi modern webes szabványokra és technikákra támaszkodtam:
+During the development of the project, I relied on the following modern web standards and techniques:
 
 1. [Intersection Observer API](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)
-2. [Parallax Depth Cards (Inspiráció)](https://codepen.io/andymerskin/pen/XNMWvQ)
+2. [Parallax Depth Cards (Inspiration)](https://codepen.io/andymerskin/pen/XNMWvQ)
 3. [Element.animate() method](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate)
 4. [window.requestAnimationFrame()](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)
 5. [Making a CSS Only Infinite Text Marquee](https://www.youtube.com/watch?v=uw5jVO1eNF8)
-6. [CSS color-mix() funkció](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix)
-7. [Idézet forrás: Seneca](https://www.citatum.hu/szerzo/lucius_annaeus_seneca/7?r=6)
+6. [CSS color-mix() function](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix)
+7. [Quote source: Seneca](https://www.citatum.hu/szerzo/lucius_annaeus_seneca/7?r=6)
